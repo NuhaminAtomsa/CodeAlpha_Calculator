@@ -1,0 +1,147 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.calculator {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  width: 320px;
+}
+
+/* Display */
+.display {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  padding: 20px 24px 16px;
+  margin-bottom: 20px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.expression {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  min-height: 20px;
+  word-break: break-all;
+  text-align: right;
+}
+
+.result {
+  color: #ffffff;
+  font-size: 42px;
+  font-weight: 300;
+  letter-spacing: -1px;
+  word-break: break-all;
+  text-align: right;
+  transition: font-size 0.1s ease;
+}
+
+.result.small { font-size: 28px; }
+.result.xsmall { font-size: 20px; }
+
+/* Button grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 400;
+  height: 64px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  user-select: none;
+  outline: none;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active, .btn.pressed {
+  transform: scale(0.94);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn.span-two {
+  grid-column: span 2;
+}
+
+/* Operator buttons */
+.btn.operator {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: rgba(99, 102, 241, 0.3);
+  color: #a5b4fc;
+  font-size: 22px;
+}
+
+.btn.operator:hover {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+.btn.operator.active-op {
+  background: rgba(99, 102, 241, 0.6);
+  color: #ffffff;
+}
+
+/* Equals button */
+.btn.equals {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: none;
+  font-size: 22px;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+}
+
+.btn.equals:hover {
+  background: linear-gradient(135deg, #818cf8, #a78bfa);
+  box-shadow: 0 6px 25px rgba(99, 102, 241, 0.5);
+}
+
+/* AC / sign buttons */
+.btn[data-action="clear"] {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+.btn[data-action="clear"]:hover {
+  background: rgba(239, 68, 68, 0.35);
+}
+
+.btn[data-action="sign"] {
+  background: rgba(255, 255, 255, 0.08);
+  color: #d1d5db;
+}
+
+/* Keyboard focus ring */
+.btn:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
